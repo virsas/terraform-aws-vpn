@@ -18,13 +18,13 @@ A Terraform module for managing an [AWS Client VPN](https://docs.aws.amazon.com/
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
 
 ---
 
@@ -36,7 +36,7 @@ Create a Client VPN endpoint with SAML authentication and connection logging, wi
 
 ```hcl
 module "vpn" {
-  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v2.0"
 
   vpn_create      = true
   vpn_name        = "vss-client-vpn"
@@ -60,7 +60,7 @@ Associate the endpoint with a subnet and authorize plus route two target network
 
 ```hcl
 module "vpn_full" {
-  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v2.0"
 
   vpn_create      = true
   vpn_name        = "vss-client-vpn"
@@ -93,7 +93,7 @@ Route all client traffic through the VPN by disabling split tunneling and author
 
 ```hcl
 module "vpn_full_tunnel" {
-  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v2.0"
 
   vpn_create      = true
   vpn_name        = "vss-client-vpn-full"
@@ -121,7 +121,7 @@ Keep the module in the configuration without creating any resources:
 
 ```hcl
 module "vpn_disabled" {
-  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-vpn.git?ref=v2.0"
 
   vpn_create = false
 }
